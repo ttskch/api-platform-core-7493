@@ -8,8 +8,8 @@ use App\Repository\BookRepository;
 use Doctrine\ORM\Mapping as ORM;
 
 #[GetCollection(parameters: [
-    new QueryParameter(key: 'id', filter: 'book.numeric_filter'),
-    new QueryParameter(key: 'id', filter: 'book.range_filter'),
+    new QueryParameter(property: 'id', filter: 'book.numeric_filter'),
+    new QueryParameter(property: 'id', filter: 'book.range_filter'),
 ])]
 #[ORM\Entity(repositoryClass: BookRepository::class)]
 class Book
