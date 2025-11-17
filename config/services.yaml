@@ -18,3 +18,15 @@ services:
 
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
+
+    book.numeric_filter:
+        parent: api_platform.doctrine.orm.numeric_filter
+        arguments:
+            $properties: {id: ~}
+        tags: [api_platform.filter]
+
+    book.range_filter:
+        parent: api_platform.doctrine.orm.range_filter
+        arguments:
+            $properties: {id: ~}
+        tags: [api_platform.filter]
